@@ -4,7 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DatabaseModule } from './database/database.module';
 import { UsersModule } from './users/users.module';
-import { DepartmentModule } from './department/department.module';
+import { DepartmentModule } from './departments/departments.module';
 
 @Module({
   imports: [

@@ -6,7 +6,7 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { Department } from '../../department/entities/department.entity';
+import { Departments } from '../../departments/entities/departments.entity';
 
 @Entity('users')
 export class User {
@@ -25,12 +25,12 @@ export class User {
   @Column({ name: 'department_id' })
   departmentId: number;
 
-  @ManyToOne(() => Department, (department) => department.users, {
+  @ManyToOne(() => Departments, (department) => department.users, {
     onDelete: 'RESTRICT',
     onUpdate: 'CASCADE',
   })
   @JoinColumn({ name: 'department_id' })
-  department: Department;
+  department: Departments;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
