@@ -72,7 +72,8 @@ export class DepartmentService {
       await this.departmentRepository.remove(department);
       return { message: `Department with ID ${id} has been deleted` };
     } catch (err: unknown) {
-      const msg = err && typeof err === 'object' && 'code' in err && err.code === '23503'
+      debugger;
+      const msg = err && typeof err === 'object' && 'code' in err && err.code === '23001'
         ? 'Cannot delete department: one or more users are assigned to it'
         : 'Failed to delete department';
       throw new ConflictException({
